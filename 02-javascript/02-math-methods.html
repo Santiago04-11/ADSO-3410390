@@ -41,12 +41,12 @@
                         }
 
                         &.tails {
-                            background: url(imgs/coins.png) no-repeat 256px 0;
+                            background: url(imgs/coins.png) no-repeat -256px 0;
                         }
                     }
 
                     button.btnPlay {
-                        background-color: rgb(211, 211, 54);
+                        background-color: #7f1d1d;
                         color: black;
                         border: none;
                         border-radius: 10px;
@@ -64,6 +64,21 @@
                             opacity: 1;
                             transform: scale(1.1);
                         }
+                    }
+
+                    div.btnCounter {
+                        background: #7f1d1d;
+                        border-radius: 50%;
+                        color: #333;
+                        font-size: 5rem;
+                        height: 240px;
+                        display: flex;
+                        justify-content: center;
+                        opacity: .6;
+                        align-items: center;
+                        margin: 2rem auto;
+                        width: 240px;
+                        transition: all 0.2s ease-in;
                     }
                 }
             }
@@ -99,13 +114,15 @@
             <div id="coin"></div>
             <button class="btnPlay">Play</button>
 
-
+            <h2>StopWarch (Count-Up)</h2>
+            <div class="btnCounter">Click</div>
         </section>
     </main>
     <script>
         //ELEMENTS
         const coin = document.querySelector('#coin');
         const btnPlay = document.querySelector('.btnPlay');
+        const btnCounter = document.querySelector('.btnCounter');
 
         //Events
         btnPlay.addEventListener('click', function () {
@@ -114,6 +131,16 @@
             const rs = Math.round(Math.random());
             coin.className = rs === 1 ? 'heads' : 'tails';
             coin.style.animation = 'animCoin 0.8s ease-in 1';
+        });
+        btnCounter.addEventListener('click', function () {
+            const element = this;
+            const rnd = Math.ceil(Math.random()*60);
+            let count = 1;
+
+            const interval = setInterval(function() {
+                if(count == rnd) clearInterval(interval);
+                element.textContent = ++count;
+            }, 50);
         });
 
     </script>

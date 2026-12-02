@@ -15,7 +15,8 @@
                     h1 {
                         font-size: 2.6 rem;
                     }
-                    h3{
+
+                    h3 {
                         font-size: 1rem;
                     }
                 }
@@ -24,7 +25,8 @@
                     border-radius: 14px;
                     corner-shape: squircle;
                     width: 400px;
-                    h2{
+
+                    h2 {
                         padding: 0.7rem;
                     }
 
@@ -42,7 +44,8 @@
                             background: url(imgs/coins.png) no-repeat 256px 0;
                         }
                     }
-                    button.btnPlay{
+
+                    button.btnPlay {
                         background-color: rgb(211, 211, 54);
                         color: black;
                         border: none;
@@ -55,8 +58,8 @@
                         opacity: .6;
                         transition: all 0.4s ease-in;
                         width: 120px;
-                        
-                        &:hover{
+
+                        &:hover {
                             cursor: pointer;
                             opacity: 1;
                             transform: scale(1.1);
@@ -86,14 +89,14 @@
                 </path>
             </svg></a></nav>
 
-    <main>  
+    <main>
         <header>
             <h1>02-Math Methods</h1>
             <h3>Usado para cálculos avanzados.</h3>
         </header>
         <section>
             <h2>Flip a Coin</h2>
-            <div id="coin" ></div>
+            <div id="coin"></div>
             <button class="btnPlay">Play</button>
 
 
@@ -101,18 +104,18 @@
     </main>
     <script>
         //ELEMENTS
-        const coin = document.querySelector('coin');
+        const coin = document.querySelector('#coin');
         const btnPlay = document.querySelector('.btnPlay');
 
         //Events
-        btnPlay.addEventListener('click', function() {
+        btnPlay.addEventListener('click', function () {
             coin.style.animation = 'none';
             void coin.offsetHeight;
-            const rs = Math.round(Math.ramdom());
+            const rs = Math.round(Math.random());
             coin.className = rs === 1 ? 'heads' : 'tails';
-            con.style.animation = 'animCoin 0.8s ease-in 1';
-        }
-        
+            coin.style.animation = 'animCoin 0.8s ease-in 1';
+        });
+
     </script>
 
 </body>
